@@ -1,0 +1,87 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Ejercicios PAU Física</title>
+<meta name="claude:search" content="Buscador de ejercicios de Física de la PAU (selectividad, EvAU, ABAU). Se filtra por bloque, comunidad y año, y cada ejercicio muestra u oculta la solución publicada oficialmente.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: filtros fijos a la izquierda, hoja de ejercicios a la derecha; en móvil se apilan */
+:root{--bg:#eef1f5;--card:#fff;--fg:#17202e;--mut:#5a6678;--line:#d5dbe5;--acc:#1f4fbf;--accfg:#fff;--sol:#f1f6ee;--warn:#8a5300;
+--grav:#5b43b5;--em:#b8441f;--ond:#0f7a6c;--opt:#8c6a00;--mod:#a52d6b;
+--ui:'IBM Plex Sans',system-ui,sans-serif;--tx:'Source Serif 4',Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141b;--card:#181e28;--fg:#e6eaf2;--mut:#9aa6ba;--line:#2d3646;--acc:#8fb0ff;--accfg:#0b1220;--sol:#17241d;--warn:#f0bd6a;--grav:#b3a2ff;--em:#ff9a76;--ond:#5fd1bf;--opt:#e3c15a;--mod:#ff8fc4;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141b;--card:#181e28;--fg:#e6eaf2;--mut:#9aa6ba;--line:#2d3646;--acc:#8fb0ff;--accfg:#0b1220;--sol:#17241d;--warn:#f0bd6a;--grav:#b3a2ff;--em:#ff9a76;--ond:#5fd1bf;--opt:#e3c15a;--mod:#ff8fc4;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--ui);font-size:14px;line-height:1.5}
+.wrap{max-width:1120px;margin:0 auto;padding-block:24px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:start}
+header{grid-column:1/-1}
+h1{font-family:var(--tx);font-size:30px;margin:0;line-height:1.15}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+aside{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);max-height:calc(100vh - 24px);overflow:auto;display:flex;flex-direction:column;gap:18px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+button{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--accfg)}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button small{opacity:.7;margin-left:4px;font-variant-numeric:tabular-nums}
+#q{width:100%;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+article{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin-bottom:12px;min-width:0}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:12px;color:var(--mut)}
+.tag{font-weight:600;color:var(--c)}
+.meta b{color:var(--fg);font-weight:600}
+.enun,.sol{font-family:var(--tx);font-size:16.5px;white-space:pre-line;overflow-wrap:anywhere;max-width:68ch}
+.enun{margin:8px 0 12px}
+.sol{background:var(--sol);border-radius:6px;padding:10px 14px;margin-top:10px;max-width:none}
+.note{color:var(--warn);font-size:13px;margin-top:8px}
+.foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:12.5px}
+a{color:var(--acc)}
+.empty{padding:30px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:8px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:18px}aside{position:static;max-height:none}}
+</style>
+<div class="wrap">
+<header><h1>Ejercicios PAU Física</h1>
+<p>Filtra por bloque y comunidad. Los enunciados y resultados proceden de los documentos oficiales enlazados en cada ejercicio, transcritos y en parte resumidos. Para la resolución completa, abre el original.</p></header>
+<aside>
+<input id="q" type="search" placeholder="Buscar: satélite, lente, fotoeléctrico…" aria-label="Buscar en los enunciados">
+<fieldset><legend>Bloque</legend><div class="chips" id="f-b"></div></fieldset>
+<fieldset><legend>Comunidad</legend><div class="chips" id="f-t"></div></fieldset>
+<fieldset><legend>Año</legend><div class="chips" id="f-y"></div></fieldset>
+<fieldset><legend>Convocatoria</legend><div class="chips" id="f-c"></div></fieldset>
+<button id="clear">Quitar filtros</button>
+</aside>
+<main><div class="bar"><strong id="count" aria-live="polite"></strong><button id="all" aria-pressed="false">Mostrar todas las soluciones</button></div><div id="list"></div></main>
+</div>
+<script src="data.js"></script>
+<script>
+const B={g:['Gravitación','grav'],e:['Electromagnetismo','em'],o:['Vibraciones y ondas','ond'],p:['Óptica','opt'],m:['Física moderna','mod']};
+const sel={b:new Set,t:new Set,y:new Set,c:new Set};let showAll=false;const open=new Set;
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+const items=[];EXAMS.forEach((x,i)=>x.q.forEach((q,j)=>items.push({id:i+'-'+j,t:x.t,y:x.y,c:x.c,src:x.src,n:q[0],b:q[1],e:q[2],s:q[3],note:q[4]})));
+const ok=(it,skip)=>Object.keys(sel).every(k=>k===skip||!sel[k].size||sel[k].has(String(it[k])))&&norm(it.e).includes(norm(document.getElementById('q').value.trim()));
+function chips(k,vals,label){const el=document.getElementById('f-'+k);
+vals.forEach(v=>{const b=document.createElement('button');b.dataset.v=v;b.innerHTML=label(v)+'<small></small>';b.setAttribute('aria-pressed','false');
+b.onclick=()=>{sel[k].has(v)?sel[k].delete(v):sel[k].add(v);render()};el.append(b)})}
+const uniq=k=>[...new Set(items.map(i=>String(i[k])))];
+chips('b',Object.keys(B),v=>B[v][0]);chips('t',uniq('t').sort(),v=>v);chips('y',uniq('y').sort().reverse(),v=>v);chips('c',uniq('c').sort().reverse(),v=>v);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function render(){
+for(const k in sel)document.querySelectorAll('#f-'+k+' button').forEach(b=>{const v=b.dataset.v;b.setAttribute('aria-pressed',sel[k].has(v));b.querySelector('small').textContent=items.filter(i=>String(i[k])===v&&ok(i,k)).length});
+const list=document.getElementById('list');list.textContent='';
+const r=items.filter(i=>ok(i)).sort((a,b)=>b.y-a.y||a.t.localeCompare(b.t));
+document.getElementById('count').textContent=r.length+(r.length===1?' ejercicio':' ejercicios');
+if(!r.length)list.append(el('div','empty','No hay ejercicios con esa combinación. Quita algún filtro.'));
+r.forEach(it=>{const a=el('article');a.style.setProperty('--c','var(--'+B[it.b][1]+')');
+const m=el('div','meta');m.append(el('span','tag',B[it.b][0]),el('b','',it.t+' · '+it.y),el('span','',it.c+' · '+it.n));
+const sol=el('div','sol',it.s);const note=it.note?el('div','note','Aviso: '+it.note):null;
+const btn=el('button');const set=v=>{sol.hidden=!v;if(note)note.hidden=!v;btn.textContent=v?'Ocultar solución':'Ver solución';btn.setAttribute('aria-expanded',v)};
+btn.onclick=()=>{const v=sol.hidden;v?open.add(it.id):open.delete(it.id);set(v)};
+const f=el('div','foot');f.append(btn);it.src.forEach(([l,u])=>{const x=el('a','',l);x.href=u;x.target='_blank';x.rel='noopener';f.append(x)});
+a.append(m,el('div','enun',it.e),f,sol);if(note)a.append(note);set(showAll||open.has(it.id));list.append(a)})}
+document.getElementById('q').oninput=render;
+document.getElementById('all').onclick=e=>{showAll=!showAll;open.clear();e.target.setAttribute('aria-pressed',showAll);e.target.textContent=showAll?'Ocultar todas las soluciones':'Mostrar todas las soluciones';render()};
+document.getElementById('clear').onclick=()=>{for(const k in sel)sel[k].clear();document.getElementById('q').value='';render()};
+render();
+</script>
+
+</body></html>
